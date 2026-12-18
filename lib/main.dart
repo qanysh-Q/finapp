@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'providers/finance_provider.dart';
 import 'screens/main_screen.dart';
+import 'theme/app_theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -20,13 +21,12 @@ class FinApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dark = context.watch<FinanceProvider>().darkMode;
-    const seed = Color(0xFF254F46);
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'FinApp',
       themeMode: dark ? ThemeMode.dark : ThemeMode.light,
-      theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: seed), scaffoldBackgroundColor: const Color(0xFFF7F8F6), useMaterial3: true, fontFamily: 'Roboto'),
-      darkTheme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: seed, brightness: Brightness.dark), useMaterial3: true),
+      theme: AppTheme.light,
+      darkTheme: AppTheme.dark,
       home: const MainScreen(),
     );
   }

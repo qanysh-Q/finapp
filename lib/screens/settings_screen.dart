@@ -251,6 +251,12 @@ class _ThemeSpotlight extends StatelessWidget {
                     fontSize: 12,
                   ),
                 ),
+                Text(
+                  preset.perk,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(color: foreground.withValues(alpha: .82), fontSize: 10),
+                ),
               ],
             ),
           ),
@@ -386,19 +392,28 @@ class _Crest extends StatelessWidget {
   final double size;
 
   @override
-  Widget build(BuildContext context) => Container(
+  Widget build(BuildContext context) => SizedBox(
     width: size,
     height: size,
-    decoration: BoxDecoration(
-      shape: BoxShape.circle,
-      color: (dark ? Colors.white : Theme.of(context).colorScheme.primary)
-          .withValues(alpha: .15),
-      border: Border.all(
-        color: Colors.white.withValues(alpha: .56),
-        width: 1.2,
+    child: Stack(clipBehavior: Clip.none, children: [
+      Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: LinearGradient(colors: [Theme.of(context).colorScheme.primary.withValues(alpha: .78), const Color(0xFF13243A)]),
+          border: Border.all(color: Colors.white.withValues(alpha: .75), width: 1.5),
+          boxShadow: [BoxShadow(color: Theme.of(context).colorScheme.primary.withValues(alpha: .32), blurRadius: 14)],
+        ),
+        child: ClipOval(child: Padding(padding: EdgeInsets.all(size * .12), child: Image.asset('assets/branding/finapp_crew.png', fit: BoxFit.cover))),
       ),
-    ),
-    child: Icon(icon, size: size * .52, color: Colors.white),
+      Positioned(right: -2, bottom: -1, child: Container(
+        width: size * .38,
+        height: size * .38,
+        decoration: BoxDecoration(color: const Color(0xFF0C1728), shape: BoxShape.circle, border: Border.all(color: Theme.of(context).colorScheme.primary, width: 1.5)),
+        child: Icon(icon, size: size * .22, color: Theme.of(context).colorScheme.primary),
+      )),
+    ]),
   );
 }
 

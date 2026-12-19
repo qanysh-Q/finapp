@@ -5,6 +5,7 @@ class ThemePreset {
     required this.id,
     required this.name,
     required this.mood,
+    required this.perk,
     required this.icon,
     required this.seed,
     required this.isDark,
@@ -14,6 +15,7 @@ class ThemePreset {
   final String id;
   final String name;
   final String mood;
+  final String perk;
   final IconData icon;
   final Color seed;
   final bool isDark;
@@ -24,6 +26,7 @@ class ThemePreset {
       id: 'among_us',
       name: 'Экипаж',
       mood: 'Космическая смена',
+      perk: 'Собирает баланс, бюджет и расходы в одном отсеке.',
       icon: Icons.support_rounded,
       seed: Color(0xFF48DDE8),
       isDark: true,
@@ -33,6 +36,7 @@ class ThemePreset {
       id: 'impostor_red',
       name: 'Самозванец',
       mood: 'Красная тревога',
+      perk: 'Подсвечивает категории, где бюджет утекает быстрее.',
       icon: Icons.crisis_alert_rounded,
       seed: Color(0xFFFF5C5C),
       isDark: true,
@@ -42,6 +46,7 @@ class ThemePreset {
       id: 'engineer_yellow',
       name: 'Инженер',
       mood: 'Энергия задач',
+      perk: 'Помогает разложить крупные траты по полочкам.',
       icon: Icons.build_circle_rounded,
       seed: Color(0xFFFFD15C),
       isDark: true,
@@ -51,6 +56,7 @@ class ThemePreset {
       id: 'pilot_lime',
       name: 'Пилот',
       mood: 'Сигнал навигации',
+      perk: 'Держит курс на цель и показывает недельный маршрут.',
       icon: Icons.radar_rounded,
       seed: Color(0xFF9DEA72),
       isDark: true,

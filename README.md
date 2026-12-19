@@ -33,3 +33,12 @@ lib/
 ```
 
 Операции хранятся локально в JSON. Курс валюты приходит с `open.er-api.com`; для него нужен интернет. Примеры операций при первом запуске — демонстрационные.
+
+## Фото через REST API и офлайн-режим
+
+Фотографии больше не лежат в `assets`: приложение получает их из REST API на Cloudflare Pages.
+
+- `GET https://finapp-narxoz-media.pages.dev/api/photos.json` возвращает список фото (`id`, `title`, `path`).
+- `models/photo.dart` разбирает ответ (`Photo.fromJson`), `services/media_service.dart` делает запрос, `providers/media_provider.dart` хранит состояние: loading, ready, offline.
+- `widgets/connection_gate.dart` поверх всего приложения показывает экран «Нет подключения к интернету» с кнопкой **Retry connection**. Каждые 6 секунд связь проверяется; когда интернет возвращается, приложение подключается само.
+- Содержимое API лежит в папке `cloud/`. Публикация: `npx wrangler pages deploy cloud --project-name finapp-narxoz-media --branch main`.

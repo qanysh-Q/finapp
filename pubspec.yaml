@@ -61,10 +61,6 @@ flutter:
   # the material Icons class.
   uses-material-design: true
 
-  assets:
-    - assets/branding/finapp_crew.png
-    - assets/backgrounds/crew_in_space.jpg
-    - assets/backgrounds/nebula_field.jpg
   fonts:
     - family: Montserrat
       fonts:

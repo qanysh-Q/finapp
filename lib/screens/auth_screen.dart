@@ -45,7 +45,7 @@ class _AuthScreenState extends State<AuthScreen> {
     final colors = theme.colorScheme;
     return Scaffold(
       body: SpaceBackdrop(
-        image: 'assets/backgrounds/crew_in_space.jpg',
+        image: 'crew_in_space',
         child: SafeArea(
           child: Center(
             child: ConstrainedBox(

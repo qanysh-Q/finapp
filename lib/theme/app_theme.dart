@@ -30,7 +30,7 @@ class ThemePreset {
       icon: Icons.support_rounded,
       seed: Color(0xFF48DDE8),
       isDark: true,
-      wallpaper: 'assets/backgrounds/nebula_field.jpg',
+      wallpaper: 'nebula_field',
     ),
     ThemePreset(
       id: 'impostor_red',
@@ -40,7 +40,7 @@ class ThemePreset {
       icon: Icons.crisis_alert_rounded,
       seed: Color(0xFFFF5C5C),
       isDark: true,
-      wallpaper: 'assets/backgrounds/crew_in_space.jpg',
+      wallpaper: 'crew_in_space',
     ),
     ThemePreset(
       id: 'engineer_yellow',
@@ -50,7 +50,7 @@ class ThemePreset {
       icon: Icons.build_circle_rounded,
       seed: Color(0xFFFFD15C),
       isDark: true,
-      wallpaper: 'assets/backgrounds/nebula_field.jpg',
+      wallpaper: 'nebula_field',
     ),
     ThemePreset(
       id: 'pilot_lime',
@@ -60,7 +60,7 @@ class ThemePreset {
       icon: Icons.radar_rounded,
       seed: Color(0xFF9DEA72),
       isDark: true,
-      wallpaper: 'assets/backgrounds/crew_in_space.jpg',
+      wallpaper: 'crew_in_space',
     ),
   ];
 

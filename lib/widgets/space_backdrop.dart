@@ -2,11 +2,13 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import 'remote_photo.dart';
+
 class SpaceBackdrop extends StatefulWidget {
   const SpaceBackdrop({
     super.key,
     required this.child,
-    this.image = 'assets/backgrounds/nebula_field.jpg',
+    this.image = 'nebula_field',
   });
   final Widget child;
   final String image;
@@ -32,7 +34,7 @@ class _SpaceBackdropState extends State<SpaceBackdrop>
   Widget build(BuildContext context) => Stack(
     fit: StackFit.expand,
     children: [
-      Image.asset(widget.image, fit: BoxFit.cover),
+      RemotePhoto(id: widget.image),
       const DecoratedBox(
         decoration: BoxDecoration(
           gradient: LinearGradient(

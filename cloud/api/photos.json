@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "photos": [
+    { "id": "crew_in_space", "title": "Экипаж в космосе", "path": "photos/crew_in_space.jpg" },
+    { "id": "nebula_field", "title": "Туманность", "path": "photos/nebula_field.jpg" },
+    { "id": "finapp_crew", "title": "Логотип FinApp", "path": "photos/finapp_crew.png" }
+  ]
+}

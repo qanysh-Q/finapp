@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../providers/finance_provider.dart';
 import '../theme/app_theme.dart';
+import '../widgets/remote_photo.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -130,8 +131,9 @@ class _ThemeSpotlight extends StatelessWidget {
       curve: Curves.easeOutCubic,
       padding: const EdgeInsets.all(19),
       decoration: BoxDecoration(
-        image: DecorationImage(
-          image: AssetImage(preset.wallpaper),
+        image: remoteDecoration(
+          context,
+          preset.wallpaper,
           fit: BoxFit.cover,
           colorFilter: ColorFilter.mode(
             Colors.black.withValues(alpha: .48),
@@ -260,8 +262,9 @@ class _ThemeCardState extends State<_ThemeCard> {
             duration: const Duration(milliseconds: 230),
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              image: DecorationImage(
-                image: AssetImage(preset.wallpaper),
+              image: remoteDecoration(
+                context,
+                preset.wallpaper,
                 fit: BoxFit.cover,
                 colorFilter: ColorFilter.mode(
                   Colors.black.withValues(alpha: .62),
@@ -383,8 +386,9 @@ class _Crest extends StatelessWidget {
           child: ClipOval(
             child: Padding(
               padding: EdgeInsets.all(size * .12),
-              child: Image.asset(
-                'assets/branding/finapp_crew.png',
+              child: RemotePhoto(
+                id: 'finapp_crew',
+                fallback: const Icon(Icons.rocket_launch_rounded),
                 fit: BoxFit.cover,
               ),
             ),

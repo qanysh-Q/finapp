@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import '../models/transaction.dart';
 import '../providers/finance_provider.dart';
 import '../widgets/finapp_logo.dart';
+import '../widgets/remote_photo.dart';
 
 enum _Period { week, month, year }
 
@@ -293,10 +294,14 @@ class _OverviewCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(19),
       decoration: BoxDecoration(
-        image: const DecorationImage(
-          image: AssetImage('assets/backgrounds/nebula_field.jpg'),
+        image: remoteDecoration(
+          context,
+          'nebula_field',
           fit: BoxFit.cover,
-          colorFilter: ColorFilter.mode(Color(0x99030A14), BlendMode.darken),
+          colorFilter: const ColorFilter.mode(
+            Color(0x99030A14),
+            BlendMode.darken,
+          ),
         ),
         gradient: const LinearGradient(
           colors: [Color(0xCC0B2133), Color(0xF006101D)],

@@ -7,6 +7,7 @@ import '../providers/finance_provider.dart';
 import '../screens/add_transaction_screen.dart';
 import 'transaction_tile.dart';
 import 'finapp_logo.dart';
+import 'remote_photo.dart';
 
 class HomeTab extends StatelessWidget {
   const HomeTab({super.key});
@@ -51,8 +52,9 @@ class HomeTab extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(22),
                 decoration: BoxDecoration(
-                  image: const DecorationImage(
-                    image: AssetImage('assets/backgrounds/crew_in_space.jpg'),
+                  image: remoteDecoration(
+                    context,
+                    'crew_in_space',
                     fit: BoxFit.cover,
                     colorFilter: ColorFilter.mode(
                       Color(0x80030A14),

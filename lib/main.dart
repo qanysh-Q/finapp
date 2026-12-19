@@ -4,8 +4,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'providers/finance_provider.dart';
 import 'providers/auth_provider.dart';
+import 'providers/media_provider.dart';
 import 'screens/main_screen.dart';
 import 'theme/app_theme.dart';
+import 'widgets/connection_gate.dart';
 import 'widgets/finapp_logo.dart';
 import 'widgets/space_backdrop.dart';
 
@@ -21,11 +23,15 @@ Future<void> main() async {
   final finance = FinanceProvider(prefs, themeId)..loadRates();
   final auth = AuthProvider(prefs, finance.switchProfile);
   await auth.restoreSession();
+  final media = MediaProvider();
+  await media.load();
+  media.startWatching();
   runApp(
     MultiProvider(
       providers: [
         ChangeNotifierProvider.value(value: finance),
         ChangeNotifierProvider.value(value: auth),
+        ChangeNotifierProvider.value(value: media),
       ],
       child: const FinApp(),
     ),
@@ -79,6 +85,8 @@ class FinApp extends StatelessWidget {
       title: 'FinApp',
       themeMode: ThemeMode.light,
       theme: AppTheme.forPreset(preset),
+      builder: (context, child) =>
+          ConnectionGate(child: child ?? const SizedBox.shrink()),
       home: const MainScreen(),
     );
   }

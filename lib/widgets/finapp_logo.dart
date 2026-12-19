@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'remote_photo.dart';
+
 class FinAppLogo extends StatefulWidget {
   const FinAppLogo({super.key, this.size = 42, this.loading = false});
   final double size;
@@ -67,8 +69,12 @@ class _FinAppLogoState extends State<FinAppLogo>
             ),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(widget.size * .29),
-              child: Image.asset(
-                'assets/branding/finapp_crew.png',
+              child: RemotePhoto(
+                id: 'finapp_crew',
+                fallback: const Icon(
+                  Icons.rocket_launch_rounded,
+                  color: Colors.white,
+                ),
                 width: widget.size,
                 height: widget.size,
                 fit: BoxFit.cover,

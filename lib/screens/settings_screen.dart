@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../providers/auth_provider.dart';
 import '../providers/finance_provider.dart';
 import '../theme/app_theme.dart';
 
@@ -11,7 +10,6 @@ class SettingsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final state = context.watch<FinanceProvider>();
-    final profile = context.watch<AuthProvider>().current!;
     final selected = ThemePreset.byId(state.themeId);
     final colors = Theme.of(context).colorScheme;
     return Scaffold(
@@ -22,57 +20,6 @@ class SettingsScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(18, 8, 18, 32),
         children: [
-          Card(
-            child: ListTile(
-              leading: CircleAvatar(
-                backgroundColor: colors.primaryContainer,
-                child: Icon(
-                  profile.id == 'guest'
-                      ? Icons.radar_rounded
-                      : Icons.person_rounded,
-                  color: colors.primary,
-                ),
-              ),
-              title: Text(
-                profile.name,
-                style: const TextStyle(fontWeight: FontWeight.w800),
-              ),
-              subtitle: Text(
-                profile.id == 'guest'
-                    ? 'Гостевой профиль · только на устройстве'
-                    : profile.email,
-              ),
-              trailing: IconButton(
-                tooltip: 'Выйти',
-                onPressed: () async {
-                  final confirmed = await showDialog<bool>(
-                    context: context,
-                    builder: (dialogContext) => AlertDialog(
-                      title: const Text('Выйти из профиля?'),
-                      content: const Text(
-                        'Твои операции останутся сохранены на этом устройстве.',
-                      ),
-                      actions: [
-                        TextButton(
-                          onPressed: () => Navigator.pop(dialogContext, false),
-                          child: const Text('Остаться'),
-                        ),
-                        FilledButton(
-                          onPressed: () => Navigator.pop(dialogContext, true),
-                          child: const Text('Выйти'),
-                        ),
-                      ],
-                    ),
-                  );
-                  if (confirmed == true && context.mounted) {
-                    await context.read<AuthProvider>().logout();
-                  }
-                },
-                icon: const Icon(Icons.logout_rounded),
-              ),
-            ),
-          ),
-          const SizedBox(height: 12),
           _ThemeSpotlight(preset: selected),
           const SizedBox(height: 25),
           Row(

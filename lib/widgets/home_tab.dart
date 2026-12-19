@@ -9,9 +9,7 @@ import 'transaction_tile.dart';
 import 'finapp_logo.dart';
 
 class HomeTab extends StatelessWidget {
-  const HomeTab({super.key, this.onOpenSettings});
-
-  final VoidCallback? onOpenSettings;
+  const HomeTab({super.key});
 
   String money(double amount) => amount
       .toStringAsFixed(0)
@@ -45,14 +43,6 @@ class HomeTab extends StatelessWidget {
                         fontWeight: FontWeight.w800,
                         letterSpacing: -0.7,
                       ),
-                    ),
-                  ),
-                  IconButton(
-                    tooltip: 'Открыть настройки',
-                    onPressed: onOpenSettings,
-                    icon: Icon(
-                      Icons.account_circle_outlined,
-                      color: theme.colorScheme.primary,
                     ),
                   ),
                 ],

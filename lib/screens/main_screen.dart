@@ -35,7 +35,7 @@ class _MainScreenState extends State<MainScreen>
         child: IndexedStack(
           index: index,
           children: [
-            HomeTab(onOpenSettings: () => setState(() => index = 3)),
+            HomeTab(),
             const TransactionsScreen(),
             const InsightsScreen(),
             const SettingsScreen(),

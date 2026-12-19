@@ -5,7 +5,9 @@ import '../models/transaction.dart';
 import '../providers/finance_provider.dart';
 
 class AddTransactionScreen extends StatefulWidget {
-  const AddTransactionScreen({super.key});
+  const AddTransactionScreen({super.key, this.transaction});
+
+  final Transaction? transaction;
 
   @override
   State<AddTransactionScreen> createState() => _AddTransactionScreenState();
@@ -17,6 +19,21 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
   bool isIncome = false;
   String category = TransactionCategories.expenses.first;
   DateTime date = DateTime.now();
+
+  @override
+  void initState() {
+    super.initState();
+    final item = widget.transaction;
+    if (item == null) return;
+    title.text = item.title;
+    amount.text = item.amount.toString();
+    isIncome = item.isIncome;
+    date = item.date;
+    final categories = TransactionCategories.forType(isIncome);
+    category = categories.contains(item.category)
+        ? item.category
+        : categories.last;
+  }
 
   @override
   void dispose() {
@@ -49,13 +66,27 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
       return;
     }
 
-    await context.read<FinanceProvider>().addTransaction(
-      title: title.text.trim(),
-      amount: value,
-      isIncome: isIncome,
-      category: category,
-      date: date,
-    );
+    final provider = context.read<FinanceProvider>();
+    final existing = widget.transaction;
+    if (existing == null) {
+      await provider.addTransaction(
+        title: title.text.trim(),
+        amount: value,
+        isIncome: isIncome,
+        category: category,
+        date: date,
+      );
+    } else {
+      await provider.updateTransaction(
+        existing.copyWith(
+          title: title.text.trim(),
+          amount: value,
+          isIncome: isIncome,
+          category: category,
+          date: date,
+        ),
+      );
+    }
     if (mounted) Navigator.pop(context);
   }
 
@@ -63,7 +94,11 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
   Widget build(BuildContext context) {
     final categories = TransactionCategories.forType(isIncome);
     return Scaffold(
-      appBar: AppBar(title: const Text('Новая операция')),
+      appBar: AppBar(
+        title: Text(
+          widget.transaction == null ? 'Новая операция' : 'Изменить операцию',
+        ),
+      ),
       body: ListView(
         padding: const EdgeInsets.all(24),
         children: [

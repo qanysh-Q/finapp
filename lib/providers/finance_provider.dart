@@ -101,6 +101,14 @@ class FinanceProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> updateTransaction(Transaction transaction) async {
+    final index = _transactions.indexWhere((item) => item.id == transaction.id);
+    if (index == -1) return;
+    _transactions[index] = transaction;
+    await _saveTransactions();
+    notifyListeners();
+  }
+
   Future<void> _saveTransactions() async => _prefs.setString(
     'transactions',
     jsonEncode(_transactions.map((t) => t.toJson()).toList()),

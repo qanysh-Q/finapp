@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import '../models/transaction.dart';
 import '../providers/finance_provider.dart';
 import '../widgets/transaction_tile.dart';
+import 'add_transaction_screen.dart';
 
 class TransactionsScreen extends StatefulWidget {
   const TransactionsScreen({super.key});
@@ -94,8 +95,16 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
                     itemCount: items.length,
                     separatorBuilder: (context, index) =>
                         const Divider(height: 1),
-                    itemBuilder: (context, index) =>
-                        TransactionTile(item: items[index]),
+                    itemBuilder: (context, index) => TransactionTile(
+                      item: items[index],
+                      onTap: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) =>
+                              AddTransactionScreen(transaction: items[index]),
+                        ),
+                      ),
+                    ),
                   ),
           ),
         ],

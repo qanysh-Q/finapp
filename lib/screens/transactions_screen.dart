@@ -95,16 +95,52 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
                     itemCount: items.length,
                     separatorBuilder: (context, index) =>
                         const Divider(height: 1),
-                    itemBuilder: (context, index) => TransactionTile(
-                      item: items[index],
-                      onTap: () => Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) =>
-                              AddTransactionScreen(transaction: items[index]),
+                    itemBuilder: (context, index) {
+                      final item = items[index];
+                      return Dismissible(
+                        key: ValueKey(item.id),
+                        direction: DismissDirection.endToStart,
+                        background: Container(
+                          alignment: Alignment.centerRight,
+                          padding: const EdgeInsets.only(right: 24),
+                          color: Theme.of(context).colorScheme.error,
+                          child: const Icon(
+                            Icons.delete_outline,
+                            color: Colors.white,
+                          ),
                         ),
-                      ),
-                    ),
+                        onDismissed: (_) async {
+                          final originalIndex = allItems.indexOf(item);
+                          await context
+                              .read<FinanceProvider>()
+                              .removeTransaction(item.id);
+                          if (!context.mounted) return;
+                          ScaffoldMessenger.of(context)
+                            ..hideCurrentSnackBar()
+                            ..showSnackBar(
+                              SnackBar(
+                                content: const Text('Операция удалена'),
+                                action: SnackBarAction(
+                                  label: 'Отменить',
+                                  onPressed: () => context
+                                      .read<FinanceProvider>()
+                                      .restoreTransaction(item, originalIndex),
+                                ),
+                              ),
+                            );
+                        },
+                        child: TransactionTile(
+                          item: item,
+                          onTap: () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) =>
+                                  AddTransactionScreen(transaction: item),
+                            ),
+                          ),
+                        ),
+                      );
+                    },
                   ),
           ),
         ],

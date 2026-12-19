@@ -94,34 +94,50 @@ class SettingsScreen extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 13),
-          GridView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            itemCount: ThemePreset.all.length,
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              mainAxisSpacing: 11,
-              crossAxisSpacing: 11,
-              childAspectRatio: 1.65,
-            ),
-            itemBuilder: (context, index) {
-              final preset = ThemePreset.all[index];
-              return _ThemeCard(
-                preset: preset,
-                selected: preset.id == state.themeId,
-                onTap: () async {
-                  await context.read<FinanceProvider>().setTheme(preset.id);
-                  if (!context.mounted) return;
-                  ScaffoldMessenger.of(context)
-                    ..hideCurrentSnackBar()
-                    ..showSnackBar(
-                      SnackBar(
-                        content: Text('Стиль «${preset.name}» включён'),
-                        duration: const Duration(milliseconds: 900),
-                        behavior: SnackBarBehavior.floating,
-                      ),
-                    );
-                },
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final columns = constraints.maxWidth < 350
+                  ? 1
+                  : constraints.maxWidth > 700
+                  ? 3
+                  : 2;
+              return Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 880),
+                  child: GridView.builder(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemCount: ThemePreset.all.length,
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: columns,
+                      mainAxisSpacing: 10,
+                      crossAxisSpacing: 10,
+                      mainAxisExtent: 88,
+                    ),
+                    itemBuilder: (context, index) {
+                      final preset = ThemePreset.all[index];
+                      return _ThemeCard(
+                        preset: preset,
+                        selected: preset.id == state.themeId,
+                        onTap: () async {
+                          await context.read<FinanceProvider>().setTheme(
+                            preset.id,
+                          );
+                          if (!context.mounted) return;
+                          ScaffoldMessenger.of(context)
+                            ..hideCurrentSnackBar()
+                            ..showSnackBar(
+                              SnackBar(
+                                content: Text('Стиль «${preset.name}» включён'),
+                                duration: const Duration(milliseconds: 900),
+                                behavior: SnackBarBehavior.floating,
+                              ),
+                            );
+                        },
+                      );
+                    },
+                  ),
+                ),
               );
             },
           ),
@@ -161,7 +177,7 @@ class _ThemeSpotlight extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final foreground = preset.isDark ? Colors.white : const Color(0xFF191C20);
+    const foreground = Colors.white;
     return AnimatedContainer(
       duration: const Duration(milliseconds: 360),
       curve: Curves.easeOutCubic,
@@ -170,7 +186,7 @@ class _ThemeSpotlight extends StatelessWidget {
         gradient: LinearGradient(
           colors: [
             preset.seed,
-            Color.lerp(preset.seed, Colors.black, preset.isDark ? .45 : .12)!,
+            Color.lerp(preset.seed, Colors.black, preset.isDark ? .52 : .32)!,
           ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -186,7 +202,20 @@ class _ThemeSpotlight extends StatelessWidget {
       ),
       child: Row(
         children: [
-          _Crest(icon: preset.icon, dark: preset.isDark, size: 55),
+          TweenAnimationBuilder<double>(
+            key: ValueKey(preset.id),
+            tween: Tween(begin: .65, end: 1),
+            duration: const Duration(milliseconds: 560),
+            curve: Curves.elasticOut,
+            builder: (context, scale, child) => Transform.scale(
+              scale: scale,
+              child: RotationTransition(
+                turns: AlwaysStoppedAnimation((1 - scale) * .65),
+                child: child,
+              ),
+            ),
+            child: _Crest(icon: preset.icon, dark: preset.isDark, size: 55),
+          ),
           const SizedBox(width: 14),
           Expanded(
             child: Column(

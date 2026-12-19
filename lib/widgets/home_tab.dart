@@ -61,10 +61,18 @@ class HomeTab extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(22),
                 decoration: BoxDecoration(
+                  image: const DecorationImage(
+                    image: AssetImage('assets/backgrounds/crew_in_space.jpg'),
+                    fit: BoxFit.cover,
+                    colorFilter: ColorFilter.mode(
+                      Color(0x80030A14),
+                      BlendMode.darken,
+                    ),
+                  ),
                   gradient: LinearGradient(
                     colors: [
-                      theme.colorScheme.primary,
-                      Color.lerp(theme.colorScheme.primary, Colors.black, .28)!,
+                      theme.colorScheme.primary.withValues(alpha: .72),
+                      const Color(0xE60A1422),
                     ],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,

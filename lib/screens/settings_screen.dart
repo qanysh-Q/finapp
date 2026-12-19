@@ -28,7 +28,7 @@ class SettingsScreen extends StatelessWidget {
                 backgroundColor: colors.primaryContainer,
                 child: Icon(
                   profile.id == 'guest'
-                      ? Icons.sports_soccer_rounded
+                      ? Icons.radar_rounded
                       : Icons.person_rounded,
                   color: colors.primary,
                 ),
@@ -183,11 +183,16 @@ class _ThemeSpotlight extends StatelessWidget {
       curve: Curves.easeOutCubic,
       padding: const EdgeInsets.all(19),
       decoration: BoxDecoration(
+        image: DecorationImage(
+          image: AssetImage(preset.wallpaper),
+          fit: BoxFit.cover,
+          colorFilter: ColorFilter.mode(
+            Colors.black.withValues(alpha: .48),
+            BlendMode.darken,
+          ),
+        ),
         gradient: LinearGradient(
-          colors: [
-            preset.seed,
-            Color.lerp(preset.seed, Colors.black, preset.isDark ? .52 : .32)!,
-          ],
+          colors: [preset.seed.withValues(alpha: .68), const Color(0xCC08111F)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -280,7 +285,7 @@ class _ThemeCardState extends State<_ThemeCard> {
   @override
   Widget build(BuildContext context) {
     final preset = widget.preset;
-    final foreground = preset.isDark ? Colors.white : const Color(0xFF20232A);
+    const foreground = Colors.white;
     return AnimatedScale(
       scale: _pressed ? .96 : 1,
       duration: const Duration(milliseconds: 110),
@@ -294,14 +299,18 @@ class _ThemeCardState extends State<_ThemeCard> {
             duration: const Duration(milliseconds: 230),
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
+              image: DecorationImage(
+                image: AssetImage(preset.wallpaper),
+                fit: BoxFit.cover,
+                colorFilter: ColorFilter.mode(
+                  Colors.black.withValues(alpha: .62),
+                  BlendMode.darken,
+                ),
+              ),
               gradient: LinearGradient(
                 colors: [
-                  preset.isDark ? const Color(0xFF252832) : Colors.white,
-                  Color.lerp(
-                    preset.isDark ? const Color(0xFF252832) : Colors.white,
-                    preset.seed,
-                    .11,
-                  )!,
+                  preset.seed.withValues(alpha: .5),
+                  const Color(0xB808111F),
                 ],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
@@ -382,17 +391,14 @@ class _Crest extends StatelessWidget {
     height: size,
     decoration: BoxDecoration(
       shape: BoxShape.circle,
-      color: Colors.white.withValues(alpha: dark ? .12 : .75),
+      color: (dark ? Colors.white : Theme.of(context).colorScheme.primary)
+          .withValues(alpha: .15),
       border: Border.all(
-        color: Colors.white.withValues(alpha: .45),
+        color: Colors.white.withValues(alpha: .56),
         width: 1.2,
       ),
     ),
-    child: Icon(
-      icon,
-      size: size * .52,
-      color: dark ? Colors.white : Theme.of(context).colorScheme.primary,
-    ),
+    child: Icon(icon, size: size * .52, color: Colors.white),
   );
 }
 

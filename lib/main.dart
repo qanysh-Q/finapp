@@ -12,8 +12,10 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final prefs = await SharedPreferences.getInstance();
   final savedTheme = prefs.getString('themeId');
-  final themeId =
-      savedTheme ?? (prefs.getBool('darkMode') == true ? 'dark' : 'real');
+  final themeId = ThemePreset.all.any((preset) => preset.id == savedTheme)
+      ? savedTheme!
+      : 'among_us';
+  await prefs.setString('themeId', themeId);
   final finance = FinanceProvider(prefs, themeId)..loadRates();
   final auth = AuthProvider(prefs, finance.switchProfile);
   await auth.restoreSession();

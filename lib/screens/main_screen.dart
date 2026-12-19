@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../widgets/home_tab.dart';
+import '../widgets/space_backdrop.dart';
 import 'add_transaction_screen.dart';
 import 'transactions_screen.dart';
 import 'insights_screen.dart';
@@ -28,15 +29,18 @@ class _MainScreenState extends State<MainScreen>
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    body: SafeArea(
-      child: IndexedStack(
-        index: index,
-        children: [
-          HomeTab(onOpenSettings: () => setState(() => index = 3)),
-          const TransactionsScreen(),
-          const InsightsScreen(),
-          const SettingsScreen(),
-        ],
+    backgroundColor: Colors.transparent,
+    body: SpaceBackdrop(
+      child: SafeArea(
+        child: IndexedStack(
+          index: index,
+          children: [
+            HomeTab(onOpenSettings: () => setState(() => index = 3)),
+            const TransactionsScreen(),
+            const InsightsScreen(),
+            const SettingsScreen(),
+          ],
+        ),
       ),
     ),
     floatingActionButton: FloatingActionButton(
@@ -56,7 +60,7 @@ class _MainScreenState extends State<MainScreen>
         child: const Stack(
           alignment: Alignment.center,
           children: [
-            Icon(Icons.sports_soccer_rounded, size: 29),
+            Icon(Icons.radar_rounded, size: 29),
             Positioned(
               right: -1,
               bottom: -2,

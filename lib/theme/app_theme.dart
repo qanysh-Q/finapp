@@ -8,6 +8,7 @@ class ThemePreset {
     required this.icon,
     required this.seed,
     required this.isDark,
+    required this.wallpaper,
   });
 
   final String id;
@@ -16,71 +17,44 @@ class ThemePreset {
   final IconData icon;
   final Color seed;
   final bool isDark;
+  final String wallpaper;
 
   static const all = <ThemePreset>[
     ThemePreset(
-      id: 'real',
-      name: 'Real Madrid',
-      mood: 'Белая классика',
-      icon: Icons.shield_outlined,
-      seed: Color(0xFF3158A5),
-      isDark: false,
-    ),
-    ThemePreset(
-      id: 'barca',
-      name: 'Barcelona',
-      mood: 'Ночная арена',
-      icon: Icons.sports_soccer,
-      seed: Color(0xFF9E1B50),
-      isDark: true,
-    ),
-    ThemePreset(
-      id: 'messi',
-      name: 'Messi',
-      mood: 'Золото чемпиона',
-      icon: Icons.star_rounded,
-      seed: Color(0xFFBD8A28),
-      isDark: false,
-    ),
-    ThemePreset(
-      id: 'ronaldo',
-      name: 'Ronaldo',
-      mood: 'Чёрный × золото',
-      icon: Icons.bolt_rounded,
-      seed: Color(0xFFC49A43),
-      isDark: true,
-    ),
-    ThemePreset(
       id: 'among_us',
-      name: 'Among Us',
-      mood: 'Космический экипаж',
-      icon: Icons.rocket_launch_rounded,
-      seed: Color(0xFF6555C7),
+      name: 'Экипаж',
+      mood: 'Космическая смена',
+      icon: Icons.support_rounded,
+      seed: Color(0xFF48DDE8),
       isDark: true,
+      wallpaper: 'assets/backgrounds/nebula_field.jpg',
     ),
     ThemePreset(
-      id: 'thrones',
-      name: 'Game of Thrones',
-      mood: 'Лёд и пламя',
-      icon: Icons.local_fire_department_rounded,
-      seed: Color(0xFF8A5440),
+      id: 'impostor_red',
+      name: 'Самозванец',
+      mood: 'Красная тревога',
+      icon: Icons.crisis_alert_rounded,
+      seed: Color(0xFFFF5C5C),
       isDark: true,
+      wallpaper: 'assets/backgrounds/crew_in_space.jpg',
     ),
     ThemePreset(
-      id: 'light',
-      name: 'Светлая',
-      mood: 'Спокойный минимализм',
-      icon: Icons.wb_sunny_outlined,
-      seed: Color(0xFF477763),
-      isDark: false,
+      id: 'engineer_yellow',
+      name: 'Инженер',
+      mood: 'Энергия задач',
+      icon: Icons.build_circle_rounded,
+      seed: Color(0xFFFFD15C),
+      isDark: true,
+      wallpaper: 'assets/backgrounds/nebula_field.jpg',
     ),
     ThemePreset(
-      id: 'dark',
-      name: 'Тёмная',
-      mood: 'Мягкая ночная тема',
-      icon: Icons.dark_mode_outlined,
-      seed: Color(0xFF578A79),
+      id: 'pilot_lime',
+      name: 'Пилот',
+      mood: 'Сигнал навигации',
+      icon: Icons.radar_rounded,
+      seed: Color(0xFF9DEA72),
       isDark: true,
+      wallpaper: 'assets/backgrounds/crew_in_space.jpg',
     ),
   ];
 
@@ -98,16 +72,12 @@ class AppTheme {
       brightness: brightness,
     );
     return ThemeData(
-      colorScheme: scheme,
-      scaffoldBackgroundColor: preset.isDark
-          ? const Color(0xFF111318)
-          : const Color(0xFFF6F7FA),
+      colorScheme: scheme.copyWith(primary: preset.seed),
+      scaffoldBackgroundColor: Colors.transparent,
       useMaterial3: true,
-      fontFamily: 'Roboto',
+      fontFamily: 'Manrope',
       appBarTheme: AppBarTheme(
-        backgroundColor: preset.isDark
-            ? const Color(0xFF111318)
-            : const Color(0xFFF6F7FA),
+        backgroundColor: const Color(0xFF080D18),
         surfaceTintColor: Colors.transparent,
         titleTextStyle: TextStyle(
           color: scheme.onSurface,
@@ -116,12 +86,12 @@ class AppTheme {
         ),
       ),
       cardTheme: CardThemeData(
-        color: preset.isDark ? const Color(0xFF1B1E25) : Colors.white,
+        color: const Color(0xFF131D2E),
         elevation: 0,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
       ),
       navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: preset.isDark ? const Color(0xFF171A20) : Colors.white,
+        backgroundColor: const Color(0xFF0D1523),
         indicatorColor: scheme.primaryContainer,
       ),
     );

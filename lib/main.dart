@@ -7,9 +7,12 @@ import 'providers/auth_provider.dart';
 import 'screens/main_screen.dart';
 import 'screens/auth_screen.dart';
 import 'theme/app_theme.dart';
+import 'widgets/finapp_logo.dart';
+import 'widgets/space_backdrop.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  runApp(const _BootApp());
   final prefs = await SharedPreferences.getInstance();
   final savedTheme = prefs.getString('themeId');
   final themeId = ThemePreset.all.any((preset) => preset.id == savedTheme)
@@ -26,6 +29,42 @@ Future<void> main() async {
         ChangeNotifierProvider.value(value: auth),
       ],
       child: const FinApp(),
+    ),
+  );
+}
+
+class _BootApp extends StatelessWidget {
+  const _BootApp();
+
+  @override
+  Widget build(BuildContext context) => MaterialApp(
+    debugShowCheckedModeBanner: false,
+    theme: AppTheme.forPreset(ThemePreset.all.first),
+    home: Scaffold(
+      backgroundColor: const Color(0xFF080D18),
+      body: SpaceBackdrop(
+        child: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const FinAppLogo(size: 82, loading: true),
+              const SizedBox(height: 18),
+              Text(
+                'Подготовка экипажа…',
+                style: TextStyle(
+                  color: Colors.white.withValues(alpha: .78),
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: 14),
+              const SizedBox(
+                width: 120,
+                child: LinearProgressIndicator(minHeight: 3),
+              ),
+            ],
+          ),
+        ),
+      ),
     ),
   );
 }

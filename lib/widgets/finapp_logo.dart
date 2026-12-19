@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
 class FinAppLogo extends StatefulWidget {
-  const FinAppLogo({super.key, this.size = 42});
+  const FinAppLogo({super.key, this.size = 42, this.loading = false});
   final double size;
+  final bool loading;
 
   @override
   State<FinAppLogo> createState() => _FinAppLogoState();
@@ -10,10 +11,17 @@ class FinAppLogo extends StatefulWidget {
 
 class _FinAppLogoState extends State<FinAppLogo>
     with SingleTickerProviderStateMixin {
-  late final AnimationController _spin = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 480),
-  );
+  late final AnimationController _spin;
+
+  @override
+  void initState() {
+    super.initState();
+    _spin = AnimationController(
+      vsync: this,
+      duration: Duration(milliseconds: widget.loading ? 1800 : 480),
+    );
+    if (widget.loading) _spin.repeat();
+  }
 
   @override
   void dispose() {
@@ -22,6 +30,7 @@ class _FinAppLogoState extends State<FinAppLogo>
   }
 
   void _kick() {
+    if (widget.loading) return;
     _spin.forward(from: 0).then((_) => _spin.reverse());
   }
 

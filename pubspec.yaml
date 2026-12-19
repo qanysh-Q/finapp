@@ -66,9 +66,9 @@ flutter:
     - assets/backgrounds/crew_in_space.jpg
     - assets/backgrounds/nebula_field.jpg
   fonts:
-    - family: Manrope
+    - family: Montserrat
       fonts:
-        - asset: assets/fonts/Manrope-Variable.ttf
+        - asset: assets/fonts/Montserrat-Variable.ttf
           weight: 400
 
   # To add assets to your application, add an assets section, like this:

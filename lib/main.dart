@@ -5,7 +5,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'providers/finance_provider.dart';
 import 'providers/auth_provider.dart';
 import 'screens/main_screen.dart';
-import 'screens/auth_screen.dart';
 import 'theme/app_theme.dart';
 import 'widgets/finapp_logo.dart';
 import 'widgets/space_backdrop.dart';
@@ -74,14 +73,13 @@ class FinApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final auth = context.watch<AuthProvider>();
     final preset = ThemePreset.byId(context.watch<FinanceProvider>().themeId);
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'FinApp',
       themeMode: ThemeMode.light,
       theme: AppTheme.forPreset(preset),
-      home: auth.isSignedIn ? const MainScreen() : const AuthScreen(),
+      home: const MainScreen(),
     );
   }
 }

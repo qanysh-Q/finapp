@@ -219,7 +219,12 @@ class _ThemeSpotlight extends StatelessWidget {
                 child: child,
               ),
             ),
-            child: _Crest(icon: preset.icon, dark: preset.isDark, size: 55),
+            child: _Crest(
+              icon: preset.icon,
+              dark: preset.isDark,
+              size: 55,
+              accent: preset.seed,
+            ),
           ),
           const SizedBox(width: 14),
           Expanded(
@@ -255,7 +260,10 @@ class _ThemeSpotlight extends StatelessWidget {
                   preset.perk,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(color: foreground.withValues(alpha: .82), fontSize: 10),
+                  style: TextStyle(
+                    color: foreground.withValues(alpha: .82),
+                    fontSize: 10,
+                  ),
                 ),
               ],
             ),
@@ -340,7 +348,12 @@ class _ThemeCardState extends State<_ThemeCard> {
             ),
             child: Row(
               children: [
-                _Crest(icon: preset.icon, dark: preset.isDark, size: 38),
+                _Crest(
+                  icon: preset.icon,
+                  dark: preset.isDark,
+                  size: 38,
+                  accent: preset.seed,
+                ),
                 const SizedBox(width: 9),
                 Expanded(
                   child: Column(
@@ -386,34 +399,66 @@ class _ThemeCardState extends State<_ThemeCard> {
 }
 
 class _Crest extends StatelessWidget {
-  const _Crest({required this.icon, required this.dark, required this.size});
+  const _Crest({
+    required this.icon,
+    required this.dark,
+    required this.size,
+    required this.accent,
+  });
   final IconData icon;
   final bool dark;
   final double size;
+  final Color accent;
 
   @override
   Widget build(BuildContext context) => SizedBox(
     width: size,
     height: size,
-    child: Stack(clipBehavior: Clip.none, children: [
-      Container(
-        width: size,
-        height: size,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          gradient: LinearGradient(colors: [Theme.of(context).colorScheme.primary.withValues(alpha: .78), const Color(0xFF13243A)]),
-          border: Border.all(color: Colors.white.withValues(alpha: .75), width: 1.5),
-          boxShadow: [BoxShadow(color: Theme.of(context).colorScheme.primary.withValues(alpha: .32), blurRadius: 14)],
+    child: Stack(
+      clipBehavior: Clip.none,
+      children: [
+        Container(
+          width: size,
+          height: size,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            gradient: LinearGradient(
+              colors: [accent.withValues(alpha: .92), const Color(0xFF13243A)],
+            ),
+            border: Border.all(
+              color: Colors.white.withValues(alpha: .75),
+              width: 1.5,
+            ),
+            boxShadow: [
+              BoxShadow(color: accent.withValues(alpha: .48), blurRadius: 14),
+            ],
+          ),
+          child: ClipOval(
+            child: Padding(
+              padding: EdgeInsets.all(size * .12),
+              child: Image.asset(
+                'assets/branding/finapp_crew.png',
+                fit: BoxFit.cover,
+              ),
+            ),
+          ),
         ),
-        child: ClipOval(child: Padding(padding: EdgeInsets.all(size * .12), child: Image.asset('assets/branding/finapp_crew.png', fit: BoxFit.cover))),
-      ),
-      Positioned(right: -2, bottom: -1, child: Container(
-        width: size * .38,
-        height: size * .38,
-        decoration: BoxDecoration(color: const Color(0xFF0C1728), shape: BoxShape.circle, border: Border.all(color: Theme.of(context).colorScheme.primary, width: 1.5)),
-        child: Icon(icon, size: size * .22, color: Theme.of(context).colorScheme.primary),
-      )),
-    ]),
+        Positioned(
+          right: -2,
+          bottom: -1,
+          child: Container(
+            width: size * .38,
+            height: size * .38,
+            decoration: BoxDecoration(
+              color: const Color(0xFF0C1728),
+              shape: BoxShape.circle,
+              border: Border.all(color: accent, width: 1.5),
+            ),
+            child: Icon(icon, size: size * .22, color: accent),
+          ),
+        ),
+      ],
+    ),
   );
 }
 

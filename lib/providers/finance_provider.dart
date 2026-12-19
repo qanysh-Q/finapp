@@ -16,6 +16,14 @@ class FinanceProvider extends ChangeNotifier {
   double get income => _transactions.where((t) => t.isIncome).fold(0, (a, t) => a + t.amount);
   double get expenses => _transactions.where((t) => !t.isIncome).fold(0, (a, t) => a + t.amount);
   double get balance => income - expenses;
+  static const double monthlyBudget = 250000;
+
+  double get monthlyExpenses {
+    final now = DateTime.now();
+    return _transactions
+        .where((t) => !t.isIncome && t.date.year == now.year && t.date.month == now.month)
+        .fold(0.0, (sum, t) => sum + t.amount);
+  }
 
   Future<void> _restoreTransactions() async {
     final raw = _prefs.getString('transactions');

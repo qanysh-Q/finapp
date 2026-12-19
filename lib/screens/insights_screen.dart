@@ -1,17 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../models/transaction.dart';
 import '../providers/finance_provider.dart';
 
 class InsightsScreen extends StatelessWidget {
   const InsightsScreen({super.key});
-
-  static const colors = [
-    Color(0xFF6A9B76),
-    Color(0xFFB8A36A),
-    Color(0xFF8A8DA6),
-    Color(0xFF7398A8),
-  ];
 
   @override
   Widget build(BuildContext context) {
@@ -59,7 +53,8 @@ class InsightsScreen extends StatelessWidget {
                 name: categories[index].key,
                 amount: categories[index].value,
                 share: total == 0 ? 0 : categories[index].value / total,
-                color: colors[index % colors.length],
+                color: Theme.of(context).colorScheme.primary
+                    .withValues(alpha: 1 - (index.clamp(0, 3) * .12)),
               ),
           const SizedBox(height: 12),
           Card(
@@ -98,6 +93,11 @@ class _CategoryRow extends StatelessWidget {
       children: [
         Row(
           children: [
+            Text(
+              TransactionCategories.iconFor(name),
+              style: const TextStyle(fontSize: 18),
+            ),
+            const SizedBox(width: 8),
             Expanded(
               child: Text(
                 name,

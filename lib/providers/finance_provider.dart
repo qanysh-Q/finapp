@@ -5,14 +5,18 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/transaction.dart';
 import '../services/rates_service.dart';
+import '../theme/app_theme.dart';
 
 class FinanceProvider extends ChangeNotifier {
-  FinanceProvider(this._prefs, this.darkMode) {
+  FinanceProvider(this._prefs, this.themeId, {this.profileId = 'guest'}) {
+    usdRate = _prefs.getDouble('usdRate');
     _restoreTransactions();
   }
   final SharedPreferences _prefs;
   final List<Transaction> _transactions = [];
-  bool darkMode;
+  String themeId;
+  String profileId;
+  bool get darkMode => ThemePreset.byId(themeId).isDark;
   double? usdRate;
   bool loadingRate = false;
   String? rateError;
@@ -22,6 +26,7 @@ class FinanceProvider extends ChangeNotifier {
   double get expenses =>
       _transactions.where((t) => !t.isIncome).fold(0, (a, t) => a + t.amount);
   double get balance => income - expenses;
+  String get _storageKey => 'transactions_$profileId';
   static const double monthlyBudget = 250000;
 
   double get monthlyExpenses {
@@ -37,7 +42,11 @@ class FinanceProvider extends ChangeNotifier {
   }
 
   Future<void> _restoreTransactions() async {
-    final raw = _prefs.getString('transactions');
+    _transactions.clear();
+    notifyListeners();
+    final raw =
+        _prefs.getString(_storageKey) ??
+        (profileId == 'guest' ? _prefs.getString('transactions') : null);
     if (raw != null) {
       try {
         final rows = jsonDecode(raw) as List<dynamic>;
@@ -48,7 +57,7 @@ class FinanceProvider extends ChangeNotifier {
         _transactions.clear();
       }
       notifyListeners();
-    } else {
+    } else if (profileId == 'guest') {
       _transactions.addAll([
         Transaction(
           id: '1',
@@ -79,12 +88,20 @@ class FinanceProvider extends ChangeNotifier {
     }
   }
 
+  Future<void> switchProfile(String id) async {
+    if (profileId == id) return;
+    profileId = id;
+    await _restoreTransactions();
+  }
+
   Future<void> addTransaction({
     required String title,
     required double amount,
     required bool isIncome,
     required String category,
     required DateTime date,
+    String comment = '',
+    List<String> tags = const [],
   }) async {
     _transactions.insert(
       0,
@@ -95,6 +112,8 @@ class FinanceProvider extends ChangeNotifier {
         amount: amount,
         date: date,
         isIncome: isIncome,
+        comment: comment,
+        tags: tags,
       ),
     );
     await _saveTransactions();
@@ -126,14 +145,17 @@ class FinanceProvider extends ChangeNotifier {
   }
 
   Future<void> _saveTransactions() async => _prefs.setString(
-    'transactions',
+    _storageKey,
     jsonEncode(_transactions.map((t) => t.toJson()).toList()),
   );
-  Future<void> toggleTheme() async {
-    darkMode = !darkMode;
+  Future<void> setTheme(String id) async {
+    themeId = ThemePreset.byId(id).id;
+    await _prefs.setString('themeId', themeId);
     await _prefs.setBool('darkMode', darkMode);
     notifyListeners();
   }
+
+  Future<void> toggleTheme() => setTheme(darkMode ? 'light' : 'dark');
 
   Future<void> loadRates() async {
     loadingRate = true;
@@ -142,7 +164,10 @@ class FinanceProvider extends ChangeNotifier {
     try {
       usdRate = await RatesService().getUsdRate();
     } catch (_) {
-      rateError = 'Не удалось загрузить курс';
+      rateError = 'Нет соединения. Проверь интернет и попробуй снова.';
+    }
+    if (usdRate != null) {
+      await _prefs.setDouble('usdRate', usdRate!);
     }
     loadingRate = false;
     notifyListeners();

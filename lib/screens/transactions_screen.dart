@@ -39,6 +39,8 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
     return items.where((item) {
       return item.title.toLowerCase().contains(query) ||
           item.category.toLowerCase().contains(query) ||
+          item.comment.toLowerCase().contains(query) ||
+          item.tags.any((tag) => tag.toLowerCase().contains(query)) ||
           item.amount.toStringAsFixed(0).contains(query);
     }).toList();
   }
@@ -62,7 +64,7 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
               onChanged: updateSearch,
               textInputAction: TextInputAction.search,
               decoration: InputDecoration(
-                hintText: 'Название, категория или сумма',
+                hintText: 'Название, категория, тег или сумма',
                 prefixIcon: const Icon(Icons.search),
                 suffixIcon: searchController.text.isEmpty
                     ? null

@@ -16,6 +16,8 @@ class AddTransactionScreen extends StatefulWidget {
 class _AddTransactionScreenState extends State<AddTransactionScreen> {
   final title = TextEditingController();
   final amount = TextEditingController();
+  final comment = TextEditingController();
+  final tags = TextEditingController();
   bool isIncome = false;
   String category = TransactionCategories.expenses.first;
   DateTime date = DateTime.now();
@@ -27,6 +29,8 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
     if (item == null) return;
     title.text = item.title;
     amount.text = item.amount.toString();
+    comment.text = item.comment;
+    tags.text = item.tags.join(', ');
     isIncome = item.isIncome;
     date = item.date;
     final categories = TransactionCategories.forType(isIncome);
@@ -39,6 +43,8 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
   void dispose() {
     title.dispose();
     amount.dispose();
+    comment.dispose();
+    tags.dispose();
     super.dispose();
   }
 
@@ -75,6 +81,8 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
         isIncome: isIncome,
         category: category,
         date: date,
+        comment: comment.text.trim(),
+        tags: _parseTags(tags.text),
       );
     } else {
       await provider.updateTransaction(
@@ -84,11 +92,21 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
           isIncome: isIncome,
           category: category,
           date: date,
+          comment: comment.text.trim(),
+          tags: _parseTags(tags.text),
         ),
       );
     }
     if (mounted) Navigator.pop(context);
   }
+
+  List<String> _parseTags(String value) => value
+      .split(RegExp(r'[,#\s]+'))
+      .map((tag) => tag.trim())
+      .where((tag) => tag.isNotEmpty)
+      .toSet()
+      .take(8)
+      .toList();
 
   @override
   Widget build(BuildContext context) {
@@ -142,11 +160,41 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
               border: OutlineInputBorder(),
             ),
             items: categories
-                .map((item) => DropdownMenuItem(value: item, child: Text(item)))
+                .map(
+                  (item) => DropdownMenuItem(
+                    value: item,
+                    child: Text(
+                      '${TransactionCategories.iconFor(item)}  $item',
+                    ),
+                  ),
+                )
                 .toList(),
             onChanged: (value) {
               if (value != null) setState(() => category = value);
             },
+          ),
+          const SizedBox(height: 16),
+          TextField(
+            controller: comment,
+            textCapitalization: TextCapitalization.sentences,
+            minLines: 2,
+            maxLines: 3,
+            decoration: const InputDecoration(
+              labelText: 'Комментарий',
+              hintText: 'Например, обед с друзьями',
+              border: OutlineInputBorder(),
+              prefixIcon: Icon(Icons.notes_rounded),
+            ),
+          ),
+          const SizedBox(height: 16),
+          TextField(
+            controller: tags,
+            decoration: const InputDecoration(
+              labelText: 'Теги',
+              hintText: 'дом, поездка, важно',
+              border: OutlineInputBorder(),
+              prefixIcon: Icon(Icons.tag_rounded),
+            ),
           ),
           const SizedBox(height: 16),
           OutlinedButton.icon(

@@ -7,9 +7,32 @@ class TransactionCategories {
     'Транспорт',
     'Жильё',
     'Здоровье',
+    'Развлечения',
+    'Спорт',
+    'Связь',
+    'Образование',
     'Другое',
   ];
   static const incomes = ['Зарплата', 'Подарок', 'Другое'];
+
+  static const icons = <String, String>{
+    'Еда': '🍜',
+    'Покупки': '🛍️',
+    'Транспорт': '🚕',
+    'Жильё': '🏠',
+    'Доход': '💸',
+    'Расход': '🧾',
+    'Здоровье': '💊',
+    'Развлечения': '🎮',
+    'Спорт': '⚽',
+    'Связь': '📱',
+    'Образование': '📚',
+    'Зарплата': '💼',
+    'Подарок': '🎁',
+    'Другое': '✨',
+  };
+
+  static String iconFor(String category) => icons[category] ?? '✨';
 
   static List<String> forType(bool isIncome) => isIncome ? incomes : expenses;
 }
@@ -22,6 +45,8 @@ class Transaction {
     required this.amount,
     required this.date,
     required this.isIncome,
+    this.comment = '',
+    this.tags = const [],
   });
 
   final String id;
@@ -30,6 +55,8 @@ class Transaction {
   final double amount;
   final DateTime date;
   final bool isIncome;
+  final String comment;
+  final List<String> tags;
 
   Transaction copyWith({
     String? title,
@@ -37,6 +64,8 @@ class Transaction {
     double? amount,
     DateTime? date,
     bool? isIncome,
+    String? comment,
+    List<String>? tags,
   }) => Transaction(
     id: id,
     title: title ?? this.title,
@@ -44,6 +73,8 @@ class Transaction {
     amount: amount ?? this.amount,
     date: date ?? this.date,
     isIncome: isIncome ?? this.isIncome,
+    comment: comment ?? this.comment,
+    tags: tags ?? this.tags,
   );
 
   Map<String, dynamic> toJson() => {
@@ -53,6 +84,8 @@ class Transaction {
     'amount': amount,
     'date': date.toIso8601String(),
     'isIncome': isIncome,
+    'comment': comment,
+    'tags': tags,
   };
 
   factory Transaction.fromJson(Map<String, dynamic> json) => Transaction(
@@ -62,5 +95,9 @@ class Transaction {
     amount: (json['amount'] as num).toDouble(),
     date: DateTime.parse(json['date'] as String),
     isIncome: json['isIncome'] as bool,
+    comment: json['comment'] as String? ?? '',
+    tags: (json['tags'] as List<dynamic>? ?? const [])
+        .whereType<String>()
+        .toList(),
   );
 }

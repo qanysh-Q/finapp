@@ -12,14 +12,26 @@ class MainScreen extends StatefulWidget {
   State<MainScreen> createState() => _MainScreenState();
 }
 
-class _MainScreenState extends State<MainScreen> {
+class _MainScreenState extends State<MainScreen>
+    with SingleTickerProviderStateMixin {
   int index = 0;
+  late final AnimationController _ballKick = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 500),
+  );
   final pages = const [
     HomeTab(),
     TransactionsScreen(),
     InsightsScreen(),
     SettingsScreen(),
   ];
+
+  @override
+  void dispose() {
+    _ballKick.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) => Scaffold(
     body: SafeArea(
@@ -27,11 +39,33 @@ class _MainScreenState extends State<MainScreen> {
     ),
     floatingActionButton: index < 2
         ? FloatingActionButton(
-            onPressed: () => Navigator.push(
-              context,
-              MaterialPageRoute(builder: (_) => const AddTransactionScreen()),
+            heroTag: 'add-transaction',
+            onPressed: () {
+              _ballKick.forward(from: 0).then((_) => _ballKick.reverse());
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const AddTransactionScreen()),
+              );
+            },
+            tooltip: 'Добавить операцию',
+            child: AnimatedBuilder(
+              animation: _ballKick,
+              builder: (context, child) => Transform.rotate(
+                angle: _ballKick.value * 6.28318,
+                child: child,
+              ),
+              child: const Stack(
+                alignment: Alignment.center,
+                children: [
+                  Icon(Icons.sports_soccer_rounded, size: 29),
+                  Positioned(
+                    right: -1,
+                    bottom: -2,
+                    child: Icon(Icons.add_circle, size: 15),
+                  ),
+                ],
+              ),
             ),
-            child: const Icon(Icons.add),
           )
         : null,
     bottomNavigationBar: NavigationBar(

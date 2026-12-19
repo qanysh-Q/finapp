@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 
 import '../providers/finance_provider.dart';
 import 'transaction_tile.dart';
+import 'finapp_logo.dart';
 
 class HomeTab extends StatelessWidget {
   const HomeTab({super.key});
@@ -29,8 +30,10 @@ class HomeTab extends StatelessWidget {
             physics: const AlwaysScrollableScrollPhysics(),
             padding: EdgeInsets.fromLTRB(side, 16, side, 100),
             children: [
-              const Row(
+              Row(
                 children: [
+                  const FinAppLogo(size: 42),
+                  const SizedBox(width: 11),
                   Expanded(
                     child: Text(
                       'FinApp',
@@ -41,15 +44,32 @@ class HomeTab extends StatelessWidget {
                       ),
                     ),
                   ),
-                  Icon(Icons.account_circle_outlined),
+                  Icon(
+                    Icons.account_circle_outlined,
+                    color: theme.colorScheme.primary,
+                  ),
                 ],
               ),
               const SizedBox(height: 20),
               Container(
                 padding: const EdgeInsets.all(22),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF254F46),
+                  gradient: LinearGradient(
+                    colors: [
+                      theme.colorScheme.primary,
+                      Color.lerp(theme.colorScheme.primary, Colors.black, .28)!,
+                    ],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                  ),
                   borderRadius: BorderRadius.circular(24),
+                  boxShadow: [
+                    BoxShadow(
+                      color: theme.colorScheme.primary.withValues(alpha: .18),
+                      blurRadius: 20,
+                      offset: const Offset(0, 8),
+                    ),
+                  ],
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -122,7 +142,7 @@ class HomeTab extends StatelessWidget {
                 child: LinearProgressIndicator(
                   value: progress.clamp(0.0, 1.0),
                   minHeight: 9,
-                  color: const Color(0xFF6A9B76),
+                  color: theme.colorScheme.primary,
                   backgroundColor: theme.colorScheme.surfaceContainerHighest,
                 ),
               ),
@@ -148,7 +168,15 @@ class HomeTab extends StatelessWidget {
                 ),
                 child: Row(
                   children: [
-                    const Icon(Icons.currency_exchange, size: 20),
+                    Icon(
+                      data.rateError == null
+                          ? Icons.currency_exchange
+                          : Icons.wifi_off_rounded,
+                      size: 20,
+                      color: data.rateError == null
+                          ? theme.colorScheme.primary
+                          : theme.colorScheme.error,
+                    ),
                     const SizedBox(width: 10),
                     Expanded(child: Text(data.rateError ?? 'Курс доллара')),
                     if (data.loadingRate)
@@ -156,6 +184,11 @@ class HomeTab extends StatelessWidget {
                         width: 17,
                         height: 17,
                         child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    else if (data.rateError != null)
+                      TextButton(
+                        onPressed: data.loadRates,
+                        child: const Text('Повторить'),
                       )
                     else if (data.usdRate != null && data.usdRate! > 0)
                       Text(
@@ -165,7 +198,7 @@ class HomeTab extends StatelessWidget {
                     else
                       TextButton(
                         onPressed: data.loadRates,
-                        child: const Text('Повторить'),
+                        child: const Text('Переподключить'),
                       ),
                   ],
                 ),

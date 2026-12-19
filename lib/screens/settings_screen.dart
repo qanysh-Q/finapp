@@ -44,7 +44,30 @@ class SettingsScreen extends StatelessWidget {
               ),
               trailing: IconButton(
                 tooltip: 'Выйти',
-                onPressed: () => context.read<AuthProvider>().logout(),
+                onPressed: () async {
+                  final confirmed = await showDialog<bool>(
+                    context: context,
+                    builder: (dialogContext) => AlertDialog(
+                      title: const Text('Выйти из профиля?'),
+                      content: const Text(
+                        'Твои операции останутся сохранены на этом устройстве.',
+                      ),
+                      actions: [
+                        TextButton(
+                          onPressed: () => Navigator.pop(dialogContext, false),
+                          child: const Text('Остаться'),
+                        ),
+                        FilledButton(
+                          onPressed: () => Navigator.pop(dialogContext, true),
+                          child: const Text('Выйти'),
+                        ),
+                      ],
+                    ),
+                  );
+                  if (confirmed == true && context.mounted) {
+                    await context.read<AuthProvider>().logout();
+                  }
+                },
                 icon: const Icon(Icons.logout_rounded),
               ),
             ),
@@ -86,8 +109,19 @@ class SettingsScreen extends StatelessWidget {
               return _ThemeCard(
                 preset: preset,
                 selected: preset.id == state.themeId,
-                onTap: () =>
-                    context.read<FinanceProvider>().setTheme(preset.id),
+                onTap: () async {
+                  await context.read<FinanceProvider>().setTheme(preset.id);
+                  if (!context.mounted) return;
+                  ScaffoldMessenger.of(context)
+                    ..hideCurrentSnackBar()
+                    ..showSnackBar(
+                      SnackBar(
+                        content: Text('Стиль «${preset.name}» включён'),
+                        duration: const Duration(milliseconds: 900),
+                        behavior: SnackBarBehavior.floating,
+                      ),
+                    );
+                },
               );
             },
           ),

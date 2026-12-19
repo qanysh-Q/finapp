@@ -256,7 +256,13 @@ class _AuthScreenState extends State<AuthScreen> {
                     ),
                   ),
                   icon: const Icon(Icons.sports_soccer_rounded),
-                  label: const Text('Продолжить как гость'),
+                  label: auth.busy
+                      ? const SizedBox(
+                          height: 18,
+                          width: 18,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Text('Продолжить как гость'),
                 ),
                 const SizedBox(height: 14),
                 Text(

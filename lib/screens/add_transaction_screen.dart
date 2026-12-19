@@ -19,6 +19,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
   final comment = TextEditingController();
   final tags = TextEditingController();
   bool isIncome = false;
+  bool saving = false;
   String category = TransactionCategories.expenses.first;
   DateTime date = DateTime.now();
 
@@ -61,6 +62,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
   }
 
   Future<void> save() async {
+    if (saving) return;
     final value = double.tryParse(amount.text.trim().replaceAll(',', '.'));
     if (title.text.trim().isEmpty ||
         value == null ||
@@ -72,21 +74,12 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
       return;
     }
 
+    setState(() => saving = true);
     final provider = context.read<FinanceProvider>();
     final existing = widget.transaction;
-    if (existing == null) {
-      await provider.addTransaction(
-        title: title.text.trim(),
-        amount: value,
-        isIncome: isIncome,
-        category: category,
-        date: date,
-        comment: comment.text.trim(),
-        tags: _parseTags(tags.text),
-      );
-    } else {
-      await provider.updateTransaction(
-        existing.copyWith(
+    try {
+      if (existing == null) {
+        await provider.addTransaction(
           title: title.text.trim(),
           amount: value,
           isIncome: isIncome,
@@ -94,10 +87,30 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
           date: date,
           comment: comment.text.trim(),
           tags: _parseTags(tags.text),
+        );
+      } else {
+        await provider.updateTransaction(
+          existing.copyWith(
+            title: title.text.trim(),
+            amount: value,
+            isIncome: isIncome,
+            category: category,
+            date: date,
+            comment: comment.text.trim(),
+            tags: _parseTags(tags.text),
+          ),
+        );
+      }
+      if (mounted) Navigator.pop(context);
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => saving = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Не удалось сохранить. Попробуй ещё раз.'),
         ),
       );
     }
-    if (mounted) Navigator.pop(context);
   }
 
   List<String> _parseTags(String value) => value
@@ -205,7 +218,16 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
             ),
           ),
           const SizedBox(height: 24),
-          FilledButton(onPressed: save, child: const Text('Сохранить')),
+          FilledButton(
+            onPressed: saving ? null : save,
+            child: saving
+                ? const SizedBox(
+                    height: 20,
+                    width: 20,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : const Text('Сохранить'),
+          ),
         ],
       ),
     );

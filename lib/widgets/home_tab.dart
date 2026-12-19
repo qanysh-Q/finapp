@@ -4,11 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../providers/finance_provider.dart';
+import '../screens/add_transaction_screen.dart';
 import 'transaction_tile.dart';
 import 'finapp_logo.dart';
 
 class HomeTab extends StatelessWidget {
-  const HomeTab({super.key});
+  const HomeTab({super.key, this.onOpenSettings});
+
+  final VoidCallback? onOpenSettings;
 
   String money(double amount) => amount
       .toStringAsFixed(0)
@@ -44,9 +47,13 @@ class HomeTab extends StatelessWidget {
                       ),
                     ),
                   ),
-                  Icon(
-                    Icons.account_circle_outlined,
-                    color: theme.colorScheme.primary,
+                  IconButton(
+                    tooltip: 'Открыть настройки',
+                    onPressed: onOpenSettings,
+                    icon: Icon(
+                      Icons.account_circle_outlined,
+                      color: theme.colorScheme.primary,
+                    ),
                   ),
                 ],
               ),
@@ -214,7 +221,18 @@ class HomeTab extends StatelessWidget {
               else
                 ...data.transactions
                     .take(4)
-                    .map((t) => TransactionTile(item: t)),
+                    .map(
+                      (item) => TransactionTile(
+                        item: item,
+                        onTap: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) =>
+                                AddTransactionScreen(transaction: item),
+                          ),
+                        ),
+                      ),
+                    ),
             ],
           ),
         );

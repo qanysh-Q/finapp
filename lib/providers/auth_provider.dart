@@ -101,11 +101,19 @@ class AuthProvider extends ChangeNotifier {
   }
 
   Future<void> continueAsGuest() async {
-    await _onProfileChanged('guest');
-    current = const LocalProfile(id: 'guest', name: 'Гость', email: '');
-    await _prefs.setString('active_profile', 'guest');
-    error = null;
+    busy = true;
     notifyListeners();
+    try {
+      await _onProfileChanged('guest');
+      current = const LocalProfile(id: 'guest', name: 'Гость', email: '');
+      await _prefs.setString('active_profile', 'guest');
+      error = null;
+    } catch (_) {
+      error = 'Не удалось открыть гостевой профиль. Попробуй ещё раз.';
+    } finally {
+      busy = false;
+      notifyListeners();
+    }
   }
 
   Future<void> logout() async {
@@ -125,12 +133,17 @@ class AuthProvider extends ChangeNotifier {
     busy = true;
     error = null;
     notifyListeners();
-    final id = profile['id'] as String;
-    await _onProfileChanged(id);
-    current = _asProfile(profile);
-    await _prefs.setString('active_profile', id);
-    busy = false;
-    notifyListeners();
+    try {
+      final id = profile['id'] as String;
+      await _onProfileChanged(id);
+      current = _asProfile(profile);
+      await _prefs.setString('active_profile', id);
+    } catch (_) {
+      error = 'Не удалось открыть профиль. Проверь свободное место и повтори.';
+    } finally {
+      busy = false;
+      notifyListeners();
+    }
   }
 
   Future<void> _saveProfiles() =>

@@ -19,12 +19,6 @@ class _MainScreenState extends State<MainScreen>
     vsync: this,
     duration: const Duration(milliseconds: 500),
   );
-  final pages = const [
-    HomeTab(),
-    TransactionsScreen(),
-    InsightsScreen(),
-    SettingsScreen(),
-  ];
 
   @override
   void dispose() {
@@ -35,39 +29,43 @@ class _MainScreenState extends State<MainScreen>
   @override
   Widget build(BuildContext context) => Scaffold(
     body: SafeArea(
-      child: IndexedStack(index: index, children: pages),
+      child: IndexedStack(
+        index: index,
+        children: [
+          HomeTab(onOpenSettings: () => setState(() => index = 3)),
+          const TransactionsScreen(),
+          const InsightsScreen(),
+          const SettingsScreen(),
+        ],
+      ),
     ),
-    floatingActionButton: index < 2
-        ? FloatingActionButton(
-            heroTag: 'add-transaction',
-            onPressed: () {
-              _ballKick.forward(from: 0).then((_) => _ballKick.reverse());
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => const AddTransactionScreen()),
-              );
-            },
-            tooltip: 'Добавить операцию',
-            child: AnimatedBuilder(
-              animation: _ballKick,
-              builder: (context, child) => Transform.rotate(
-                angle: _ballKick.value * 6.28318,
-                child: child,
-              ),
-              child: const Stack(
-                alignment: Alignment.center,
-                children: [
-                  Icon(Icons.sports_soccer_rounded, size: 29),
-                  Positioned(
-                    right: -1,
-                    bottom: -2,
-                    child: Icon(Icons.add_circle, size: 15),
-                  ),
-                ],
-              ),
+    floatingActionButton: FloatingActionButton(
+      heroTag: 'add-transaction',
+      onPressed: () {
+        _ballKick.forward(from: 0).then((_) => _ballKick.reverse());
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => const AddTransactionScreen()),
+        );
+      },
+      tooltip: 'Добавить операцию',
+      child: AnimatedBuilder(
+        animation: _ballKick,
+        builder: (context, child) =>
+            Transform.rotate(angle: _ballKick.value * 6.28318, child: child),
+        child: const Stack(
+          alignment: Alignment.center,
+          children: [
+            Icon(Icons.sports_soccer_rounded, size: 29),
+            Positioned(
+              right: -1,
+              bottom: -2,
+              child: Icon(Icons.add_circle, size: 15),
             ),
-          )
-        : null,
+          ],
+        ),
+      ),
+    ),
     bottomNavigationBar: NavigationBar(
       selectedIndex: index,
       onDestinationSelected: (i) => setState(() => index = i),
